@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>RRB Exam Online Test</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial;background:#f2f2f2;text-align:center;}
+#box{width:1000px;margin:auto;background:white;padding:20px;border-radius:10px;}
+.option{display:block;margin:8px;text-align:left;font-size:16px;}
+button{padding:10px 20px;margin:10px;}
+canvas{max-width:700px;margin:20px auto;}
+</style>
+</head>
+
+<body>
+<div id="box">
+
+<h2>RRB Exams Analysis</h2>
+<p><b>Directions:</b> Study the graph carefully and answer the following questions.</p>
+
+<canvas id="chart"></canvas>
+
+<form id="quizForm">
+
+<div class="q">
+<p><b>6.</b> If the total numbers of students appeared in RRB Scale I in 2016 was 2.5 lakhs then how many of them had cleared the RRB Scale I examination in 2016?</p>
+<label class="option"><input type="radio" name="q6" value="65000"> 65000</label>
+<label class="option"><input type="radio" name="q6" value="75000"> 75000</label>
+<label class="option"><input type="radio" name="q6" value="60000"> 60000</label>
+<label class="option"><input type="radio" name="q6" value="70000"> 70000</label>
+<label class="option"><input type="radio" name="q6" value="None"> None of these</label>
+</div>
+
+<div class="q">
+<p><b>7.</b> The total number of students who cleared both the examinations together in 2014 is approximately what percent of the total number of students who cleared both the examination together in 2017? (Number of students who applied in 2014 is 50% less than the number of students who applied in 2017)</p>
+<label class="option"><input type="radio" name="q7" value="40.77%"> 40.77%</label>
+<label class="option"><input type="radio" name="q7" value="41.27%"> 41.27%</label>
+<label class="option"><input type="radio" name="q7" value="38.28%"> 38.28%</label>
+<label class="option"><input type="radio" name="q7" value="39.41%"> 39.41%</label>
+<label class="option"><input type="radio" name="q7" value="cant"> Can't be determined</label>
+</div>
+
+<div class="q">
+<p><b>8.</b> The number of students who cleared RRB Scale I examination in 2015 is approximately what percent more than the number of students who cleared RRB assistant examination in that year?</p>
+<label class="option"><input type="radio" name="q8" value="77.78%"> 77.78%</label>
+<label class="option"><input type="radio" name="q8" value="46.67%"> 46.67%</label>
+<label class="option"><input type="radio" name="q8" value="79.28%"> 79.28%</label>
+<label class="option"><input type="radio" name="q8" value="48.28%"> 48.28%</label>
+<label class="option"><input type="radio" name="q8" value="cant"> Can't be determined</label>
+</div>
+
+<div class="q">
+<p><b>9.</b> What is the respective ratio of the total number of students who cleared RRB Scale I examination over the years and the total number of students who cleared RRB Assistant examination over the years? (the total number of students applied for RRB Scale I examination over the years is 75% the total number of students applied for RRB Assistant examination over the years)</p>
+<label class="option"><input type="radio" name="q9" value="79:61"> 79 : 61</label>
+<label class="option"><input type="radio" name="q9" value="61:79"> 61 : 79</label>
+<label class="option"><input type="radio" name="q9" value="237:244"> 237 : 244</label>
+<label class="option"><input type="radio" name="q9" value="79:81"> 79 : 81</label>
+<label class="option"><input type="radio" name="q9" value="cant"> Can't be determined</label>
+</div>
+
+<div class="q">
+<p><b>10.</b> The total number of students who applied in 2017 was 7.5 lakhs and the respective ratio of the number of students who applied RRB Scale I and RRB assistant 7 : 8 then find the respective ratio of the number of students who cleared RRB Scale I examination in 2017 and the number of students who cleared RRB assistant examination 2017?</p>
+<label class="option"><input type="radio" name="q10" value="4:5"> 4 : 5</label>
+<label class="option"><input type="radio" name="q10" value="6:7"> 6 : 7</label>
+<label class="option"><input type="radio" name="q10" value="3:4"> 3 : 4</label>
+<label class="option"><input type="radio" name="q10" value="2:3"> 2 : 3</label>
+<label class="option"><input type="radio" name="q10" value="cant"> Can't be determined</label>
+</div>
+
+<br>
+<button type="button" onclick="submitQuiz()">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+
+new Chart(document.getElementById("chart"),{
+type:"bar",
+data:{
+labels:["2013","2014","2015","2016","2017"],
+datasets:[
+{label:"RRB Scale 1",data:[80,120,160,280,150]},
+{label:"RRB Assistant",data:[120,145,90,80,175]}
+]
+}
+});
+
+const answers={
+q6:"70000",
+q7:"39.41%",
+q8:"77.78%",
+q9:"79:61",
+q10:"3:4"
+};
+
+function submitQuiz(){
+let score=0;
+for(let q in answers){
+let val=document.querySelector(`input[name=${q}]:checked`);
+if(val && val.value===answers[q]) score++;
+}
+document.body.innerHTML=`<h2>Test Submitted</h2><h3>Your Score: ${score}/5</h3>`;
+}
+
+</script>
+
+</body>
+</html>
